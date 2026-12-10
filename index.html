@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2457e8"><title>TimeWise — Personal Life Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="authScreen" class="auth-screen">
+  <div class="auth-art">
+    <div class="auth-art-brand"><div class="brand-mark"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 10v14l10 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></div><strong>TimeWise</strong></div>
+    <div class="auth-art-copy"><span class="eyebrow">YOUR LIFE, IN BALANCE</span><h1>Make time for<br>what matters.</h1><p>One thoughtful space for your tasks, fitness, travel, finances, and everyday goals.</p></div>
+    <div class="auth-art-foot">PLAN WITH PURPOSE. LIVE WITH BALANCE.</div>
+  </div>
+  <div class="auth-main">
+    <div class="auth-mobile-brand"><div class="brand-mark"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 10v14l10 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></div><strong>TimeWise</strong></div>
+    <div class="auth-card">
+      <div id="authFormArea">
+        <div class="auth-heading"><h2 id="authTitle">Welcome back</h2><p id="authSubtitle">Sign in to continue to your personal workspace.</p></div>
+        <form id="authForm">
+          <div class="field" id="nameField" hidden><label>Full name</label><input id="authName" autocomplete="name" placeholder="Your name"></div>
+          <div class="field"><label>Email address</label><input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+          <div class="field"><label>Password</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters"></div>
+          <button class="btn auth-submit" id="authSubmit" type="submit">Sign in</button>
+          <div class="auth-error" id="authMessage" role="status"></div>
+        </form>
+        <div class="auth-links"><button type="button" id="forgotBtn">Forgot password?</button><span id="authSwitchText">New to TimeWise? <button type="button" id="switchAuth">Create an account</button></span></div>
+      </div>
+      <div id="resetArea" hidden><div class="auth-heading"><h2>Reset password</h2><p>Enter your email and we'll send a password reset link.</p></div><form id="resetForm"><div class="field"><label>Email address</label><input id="resetEmail" type="email" required placeholder="you@example.com"></div><button class="btn auth-submit">Send reset link</button><div class="auth-error" id="resetMessage"></div></form><div class="auth-links"><button type="button" id="backLogin">Back to sign in</button></div></div>
+      <div id="newPasswordArea" hidden><div class="auth-heading"><h2>Choose a new password</h2><p>Set a new password for your TimeWise account.</p></div><form id="newPasswordForm"><div class="field"><label>New password</label><input id="newPassword" type="password" minlength="6" required placeholder="At least 6 characters"></div><button class="btn auth-submit">Update password</button><div class="auth-error" id="newPasswordMessage"></div></form></div>
+      <p class="auth-legal">By continuing, you agree to use TimeWise responsibly. Your account is protected by Supabase authentication.</p>
+    </div>
+  </div>
+</div>
+<div class="app-shell" id="appShell" hidden>
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 10v14l10 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M14 8l-4 5M34 8l4 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><div><strong>TimeWise</strong><small>PERSONAL LIFE MANAGER</small></div></div>
+  <div class="profile-mini"><div class="avatar">TW</div><div><b id="profileName">My Workspace</b><small>Personal account</small></div></div>
+  <nav id="nav">
+    <p class="nav-label">WORKSPACE</p>
+    <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+    <button class="nav-item" data-page="tasks"><span>✓</span> My Tasks</button>
+    <button class="nav-item" data-page="calendar"><span>▦</span> Calendar & Schedule</button>
+    <button class="nav-item" data-page="reminders"><span>♧</span> Smart Reminders</button>
+    <p class="nav-label">MY LIFE</p>
+    <button class="nav-item" data-page="fitness"><span>✦</span> Fitness & Gym</button>
+    <button class="nav-item" data-page="travel"><span>✈</span> Vacation & Travel</button>
+    <button class="nav-item" data-page="budget"><span>₱</span> Personal Finance</button>
+    <button class="nav-item" data-page="habits"><span>♡</span> Health & Habits</button>
+    <button class="nav-item" data-page="timer"><span>◷</span> Time Tracker</button>
+    <button class="nav-item" data-page="reports"><span>▥</span> Reports & Analytics</button>
+    <p class="nav-label">PREFERENCES</p>
+    <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="tip"><b>Make today count.</b><p>Small steps every day create big changes.</p></div><small>TIMEWISE • VERSION 1.0</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="menu-btn" id="menuBtn">☰</button><div class="crumb">Workspace <span>/</span> <b id="pageCrumb">Dashboard</b></div><div class="top-actions"><span class="today-label" id="todayLabel"></span><button class="icon-btn" id="notifyBtn" title="Enable browser notifications">♧</button><div class="avatar small">TW</div></div></header>
+<section class="content">
+<div id="pageContent"></div>
+</section>
+<footer>© 2026 TimeWise. Plan with purpose. Live with balance.</footer>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
+</body></html>
