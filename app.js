@@ -57,6 +57,14 @@ function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:"appli
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{db={...defaults,...JSON.parse(r.result)};save();render();toast("Backup imported.")}catch{toast("Invalid backup file.")}};r.readAsText(f)}
 function saveSession(){let title=$("#timerTask")?.value.trim()||"Focus session";let minutes=Math.max(1,Math.round((1500-timerSec)/60));db.logs.unshift({id:uid(),title,minutes,date:today()});save();toast("Time log saved.");}
 $("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal()});
+// Expose handlers used by inline onclick/onchange attributes in rendered HTML.
+Object.assign(window, {
+  render, go, openTask, editTask, toggleTask, toggleHabit, removeItem,
+  openWorkout, openTrip, openExpense, openHabit, reminderSettings,
+  requestNotify, toggleTimer, resetTimer, saveSession, saveSettings,
+  exportData, importData, loadAdminUsers, closeModal
+});
+
 render();setInterval(checkReminders,30000);
 
 });
